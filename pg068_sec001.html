@@ -27,7 +27,8 @@
         position: relative;
         display: grid;
         place-items: center;
-        flex: 0 0 12.2%;
+        flex: 1 1 12.2%;
+        min-width: 0;
         aspect-ratio: 1;
         margin-left: -1.35%;
         border: clamp(2px, .45vw, 5px) solid #111;
@@ -35,7 +36,7 @@
         background: radial-gradient(circle at 38% 28%, #b7e4ad 0 13%, #91cd88 36%, #77ba70 100%);
         color: #db1010;
         font-family: Arial, sans-serif;
-        font-size: clamp(1.25rem, 4.1vw, 3.45rem);
+        font-size: clamp(.8rem, 3.5vw, 3.45rem);
         font-weight: 400;
         line-height: 1;
       }
@@ -114,11 +115,10 @@
       @media (max-width: 520px) {
         .caterpillar-scene { aspect-ratio: 4.2 / 1.45; }
         .caterpillar-body { inset-inline: 2%; }
-        .caterpillar-segment { flex-basis: 12.5%; }
       }
     </style>
 
-<link rel="stylesheet" href="./assets/sign-language-video.css">
+<link rel="stylesheet" href="./assets/reader-layout.css?v=51">
 </head>
 
 <body class="min-h-screen flex items-center justify-center">
@@ -275,13 +275,12 @@
     </script>
     <div class="relative z-50" id="interface-container"></div>
     <div class="relative z-50" id="nav-container"></div>
-    <script src="./assets/offline-preloader.js?v=50"></script>
+    <script src="./assets/offline-preloader.js?v=51"></script>
     <script src="./assets/scorm.js"></script>
     <script src="./assets/enable-image-descriptions.js"></script>
 
 <script src="./assets/media-playback-independence.js"></script>
 <script src="./assets/base.bundle.local.js?v=50"></script>
-<script src="./assets/sign-language-video.js"></script>
 
 </body>
 

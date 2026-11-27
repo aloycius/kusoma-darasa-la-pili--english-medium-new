@@ -1,0 +1,111 @@
+/* The reader, activity action and navigation occupy separate rows.
+   Only the lesson scrolls, so reaching the last answer never hides it. */
+body[nav-position] {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  grid-template-areas: "lesson" "controls";
+  align-items: stretch;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+body[nav-position="top"] {
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "controls" "lesson";
+}
+body[nav-position] > main {
+  grid-area: lesson;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+  scroll-padding: 1rem;
+}
+#interface-container { display: contents; }
+body[nav-position] > #nav-container {
+  grid-area: controls;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+body[nav-position="top"] > #nav-container { flex-direction: column-reverse; }
+#nav-container > [role="group"] {
+  position: relative;
+  inset: auto;
+  flex: none;
+}
+#content { min-width: 0; }
+#content :is(p, h1, h2, h3, [data-id]) { overflow-wrap: anywhere; }
+#content :is(.flex, .grid) > :not(.shrink-0) { min-width: 0; }
+#content :is(input, select, textarea, img, svg) { max-inline-size: 100%; }
+#content [data-section-type$="_cover"].cover-stage { height: 100%; }
+main:has(.cover-stage) #content { height: 100%; }
+.syllable-table { min-width: 0; }
+.syllable-table :is(th, td) { padding-inline: .1rem; }
+.syllable-table input { max-width: 100%; }
+.table-scroll { position: relative; max-width: 100%; overflow-x: auto; }
+.table-scroll:focus-visible { outline: 2px solid currentColor; }
+/* Decorative answer rules have a leading indent as well as a fixed width. */
+#content .ml-6.border-b-2:empty { max-width: calc(100% - 2.5rem); }
+#content [aria-hidden="true"].blur-xl { translate: none; }
+.sentence-options { grid-template-columns: 37fr 32fr 31fr; }
+.option-heading { display: none; }
+/* A side-docked signer can narrow a lesson even on a wide screen. */
+[data-section-id="pg024_sec001"] { container-type: inline-size; }
+@container (max-width: 36rem) {
+  .sentence-options { grid-template-columns: minmax(0, 1fr); }
+  .sentence-options > div {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: baseline;
+    gap: .3em 1em;
+    border-inline: 0;
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+  .sentence-options > div + div { border-top: 1px solid #ec4899; }
+  .option-heading { display: block; width: 100%; font-weight: bold; }
+}
+@media (max-width: 47.99rem) {
+  .syllable-table span { font-size: clamp(.85rem, 4vw, 1.25rem); }
+}
+
+/* Pin the signer inside a dedicated band. The reader's scrollport excludes
+   that band, including when the learner scrolls or focuses a response. */
+body { --sign-height: min(26dvh, 13rem); }
+body[nav-position]:has(video[src*="/video/"]) {
+  grid-template-rows: var(--sign-height) minmax(0, 1fr) auto;
+  grid-template-areas: "signer" "lesson" "controls";
+}
+body[nav-position="top"]:has(video[src*="/video/"]) {
+  grid-template-rows: auto minmax(0, 1fr) var(--sign-height);
+  grid-template-areas: "controls" "lesson" "signer";
+}
+#interface-container div:has(> video[src*="/video/"]) {
+  position: relative !important;
+  grid-area: signer;
+  width: 100%;
+  height: 100% !important;
+  max-width: 100%;
+  inset: auto !important;
+  min-height: 0;
+}
+#interface-container div:has(> video) > [role="button"] { display: none; }
+#interface-container video[src*="/video/"] { width: 100%; height: 100% !important; object-fit: contain; }
+@media (min-width: 64rem) {
+  body[nav-position]:has(video[src*="/video/"]) {
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) clamp(14rem, 24vw, 21rem);
+    grid-template-areas: "lesson signer" "controls controls";
+  }
+  body[nav-position="top"]:has(video[src*="/video/"]) {
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "controls controls" "lesson signer";
+  }
+  #interface-container div:has(> video[src*="/video/"]) {
+    align-self: start;
+    aspect-ratio: 16 / 9;
+    height: auto !important;
+  }
+}
